@@ -3,9 +3,13 @@ name = "alpstack_dev_ai"
 version = "0.1.0"
 description = "alpstack_dev_ai using crewAI"
 authors = [{ name = "Your Name", email = "you@example.com" }]
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.10,<3.12"
 dependencies = [
-    "crewai[tools]>=0.175.0,<1.0.0"
+    "black>=25.9.0",
+    "crewai[tools]>=0.175.0,<1.0.0",
+    "dotenv>=0.9.9",
+    "gradio>=5.46.1",
+    "isort>=6.0.1",
 ]
 
 [project.scripts]
