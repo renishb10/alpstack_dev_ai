@@ -1,54 +1,150 @@
-# AlpstackDevAi Crew
+# Alpstack Dev AI (Engineering Team)
 
-Welcome to the AlpstackDevAi Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+Welcome to **Alpstack Dev AI**, an **AI-powered Engineering Team** built on [crewAI](https://crewai.com).  
+This project simulates a **complete software engineering workflow** using a crew of specialized AI agents, from **requirements → design → implementation → frontend → testing**.
 
-## Installation
+The system is designed to help **prototype software projects end-to-end** quickly and can scale into larger engineering organizations.
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+---
 
-First, if you haven't already, install uv:
+## 🚀 What Alpstack Dev Does
+
+Alpstack Dev AI represents a **virtual engineering team** with distinct roles:
+
+- **Engineering Lead**
+
+  - Reads the requirements and produces a **detailed software design**.
+  - Defines the module, class, and method signatures.
+
+- **Backend Engineer**
+
+  - Implements the design into a **working Python module**.
+  - Ensures code is self-contained and testable.
+
+- **Frontend Engineer**
+
+  - Builds a simple **Gradio-based UI** to demonstrate the backend.
+  - Provides a prototype to showcase functionality.
+
+- **Test Engineer**
+  - Writes **unit tests** for the backend module.
+  - Ensures correctness and prevents regressions.
+
+---
+
+## 🧩 Workflow
+
+The **crew** executes tasks in a **sequential process**:
+
+1. **Design Task** → Engineering Lead creates design (`output/{module_name}_design.md`)
+2. **Code Task** → Backend Engineer writes backend (`output/{module_name}`)
+3. **Frontend Task** → Frontend Engineer creates demo UI (`output/app.py`)
+4. **Test Task** → Test Engineer writes unit tests (`output/test_{module_name}`)
+
+This simulates a **real-world engineering pipeline**, automated with AI.
+
+---
+
+## ⚙️ Installation
+
+### Requirements
+
+- Python **>=3.10, <3.14**
+- [UV](https://docs.astral.sh/uv/) (for dependency management)
+- An **OpenAI API key** in a `.env` file:
+
+```env
+OPENAI_API_KEY=your_api_key_here
+```
+
+### Setup
 
 ```bash
 pip install uv
+uv sync
 ```
 
-Next, navigate to your project directory and install the dependencies:
+---
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-### Customizing
+## ▶️ Running the Crew
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
-
-- Modify `src/alpstack_dev_ai/config/agents.yaml` to define your agents
-- Modify `src/alpstack_dev_ai/config/tasks.yaml` to define your tasks
-- Modify `src/alpstack_dev_ai/crew.py` to add your own logic, tools and specific args
-- Modify `src/alpstack_dev_ai/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+To run Alpstack Dev AI:
 
 ```bash
-$ crewai run
+crewai run
 ```
 
-This command initializes the alpstack_dev_ai Crew, assembling the agents and assigning them tasks as defined in your configuration.
+This will:
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+- Generate a **design document**
+- Produce a **Python backend**
+- Build a **Gradio prototype UI**
+- Create a **unit test suite**
 
-## Understanding Your Crew
+Outputs will be saved to the `output/` directory.
 
-The alpstack_dev_ai Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+---
 
-## Support
+## 📝 Example Run (Monthly Budget App)
 
-For support, questions, or feedback regarding the AlpstackDevAi Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+**Requirements Input:**
 
-Let's create wonders together with the power and simplicity of crewAI.
+```
+A simple monthly budget app.
+The system should allow users to:
+- Create a monthly budget with income and expenses
+- Add, edit, and remove expense categories
+- Track total expenses vs budgeted income
+- Report remaining balance at any point
+- Prevent overspending beyond budget
+```
+
+**Expected Outputs:**
+
+- `output/budget.py` → Backend module implementing `Budget` class
+- `output/budget_design.md` → Design document
+- `output/app.py` → Gradio demo UI
+- `output/test_budget.py` → Unit tests
+
+---
+
+## 📈 Scaling Alpstack Dev
+
+This crew is designed as a **scalable engineering framework**:
+
+- 🔹 **Add new roles** → e.g., _DevOps Engineer, Product Manager, Security Auditor_
+- 🔹 **Extend workflows** → parallel processes, hierarchical management, CI/CD integration
+- 🔹 **Persistent memory** → store design choices, coding conventions, test history
+- 🔹 **Multi-project mode** → run multiple engineering teams in parallel
+- 🔹 **Tool integration** → link with GitHub, Jira, CI pipelines for real-world use
+
+Over time, this can evolve into a **full AI-powered software factory**.
+
+---
+
+## 📂 Project Structure
+
+```
+.
+├── config/
+│   ├── agents.yaml       # Agent definitions
+│   ├── tasks.yaml        # Task definitions
+├── src/
+│   └── alpstack_dev_ai/
+│       └── crew.py       # Crew setup
+├── output/               # Generated outputs (design, code, UI, tests)
+├── .env                  # API keys
+├── README.md
+```
+
+---
+
+## 📚 Resources
+
+- [crewAI Docs](https://docs.crewai.com)
+- [Gradio](https://gradio.app)
+- [UV package manager](https://docs.astral.sh/uv/)
+
+---
+
+✨ With Alpstack Dev AI, you now have a **scalable AI engineering team** at your fingertips — ready to **design, build, test, and demo software** automatically.
